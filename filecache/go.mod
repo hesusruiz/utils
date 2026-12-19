@@ -2,6 +2,4 @@ module github.com/hesusruiz/utils/filecache
 
 go 1.25.5
 
-require gitlab.com/greyxor/slogor v1.6.6
-
-require golang.org/x/sys v0.40.0 // indirect
+require github.com/hesusruiz/utils/errl v0.0.0-20260203155429-e59ff4b6d2e4
