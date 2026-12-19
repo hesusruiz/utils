@@ -428,3 +428,45 @@ func TestServerStartAndShutdown(t *testing.T) {
 
 	cancel()
 }
+
+func TestDemoTemplates(t *testing.T) {
+	srv, err := New(Config{
+		TemplatesDir:  "demo/views",
+		DefaultLayout: "layouts/main",
+		StaticDirs:    map[string]string{"/static/": "demo/static"},
+	})
+	if err != nil {
+		t.Fatalf("New demo server failed: %v", err)
+	}
+	ts := httptest.NewServer(srv.Handler())
+	defer ts.Close()
+
+	checks := []struct {
+		path string
+		want string
+	}{
+		{"/", "home"},
+		{"/_preview/home", "Service Overview"},
+		{"/_preview/home?case=empty", "No cards to display."},
+		{"/_preview/home?case=admin", "Admin mode is active"},
+		{"/_preview/items", "user@example.com"},
+		{"/static/style.css", ".site-header"},
+	}
+
+	for _, tc := range checks {
+		t.Run(tc.path, func(t *testing.T) {
+			resp, err := http.Get(ts.URL + tc.path)
+			if err != nil {
+				t.Fatalf("GET %s failed: %v", tc.path, err)
+			}
+			body, _ := io.ReadAll(resp.Body)
+			resp.Body.Close()
+			if resp.StatusCode != http.StatusOK {
+				t.Fatalf("GET %s status = %d, body = %s", tc.path, resp.StatusCode, string(body))
+			}
+			if !strings.Contains(string(body), tc.want) {
+				t.Fatalf("GET %s body missing %q\nbody: %s", tc.path, tc.want, string(body))
+			}
+		})
+	}
+}

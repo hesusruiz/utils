@@ -16,6 +16,23 @@ Standalone CLI:
 go install github.com/hesusruiz/utils/tmplpreview/cmd/tmplpreview@latest
 ```
 
+## Try the Demo
+
+This module includes editable demo templates under `demo/views/` (plus CSS under `demo/static/`) and a zero-flag runner. After cloning the repository:
+
+```sh
+# From the repository root:
+go run ./tmplpreview/cmd/demo
+
+# Or from inside tmplpreview/:
+go run ./cmd/demo
+```
+
+Open `http://127.0.0.1:8090` in a browser. Edit any file in `tmplpreview/demo/views/` or `tmplpreview/demo/static/` and reload the browser to see changes immediately.
+
+- `home.html` + `home.preview.json`: demonstrates a layout, a `partials/card` partial invoked with `dict`, and named `_cases` (`empty`, `admin`).
+- `items.html`: has no `.preview.json` file, demonstrating zero-config AST fake-data generation.
+
 ## Standalone CLI
 
 ```sh

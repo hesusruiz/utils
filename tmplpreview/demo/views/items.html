@@ -1,0 +1,23 @@
+<h1>{{.PageTitle}}</h1>
+<p class="meta">Generated purely from AST analysis (no <code>.preview.json</code> file) &middot; Updated {{.UpdatedAt | formatTime "2006-01-02 15:04"}} &middot; Contact: {{.ContactEmail}}</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Name</th>
+      <th>Category</th>
+      <th>Link</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{range $i, $item := .Items}}
+    <tr>
+      <td>{{add $i 1}}</td>
+      <td>{{$item.Name}}</td>
+      <td>{{$item.Category | upper}}</td>
+      <td><a href="{{$item.URL}}">{{$item.URL}}</a></td>
+    </tr>
+    {{end}}
+  </tbody>
+</table>

@@ -1,0 +1,34 @@
+{
+  "_layout": "layouts/main",
+  "Title": "Service Overview",
+  "UpdatedAt": "2026-12-19T14:30:00Z",
+  "Tags": ["demo", "htmlrender", "live-reload"],
+  "IsAdmin": false,
+  "Cards": [
+    {
+      "Title": "Templates",
+      "Summary": "Standard Go html/template files parsed and reloaded from disk on every refresh.",
+      "Active": true
+    },
+    {
+      "Title": "Fixtures",
+      "Summary": "Optional .preview.json files override AST-generated placeholder values and define named cases.",
+      "Active": true
+    },
+    {
+      "Title": "Archived View",
+      "Summary": "Example of an inactive card using the ternary helper to toggle badge styles.",
+      "Active": false
+    }
+  ],
+  "_cases": {
+    "empty": {
+      "Title": "Service Overview (Empty)",
+      "Cards": []
+    },
+    "admin": {
+      "Title": "Service Overview (Admin)",
+      "IsAdmin": true
+    }
+  }
+}

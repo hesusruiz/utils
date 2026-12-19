@@ -1,0 +1,16 @@
+<h1>{{.Title | default "Untitled Dashboard"}}</h1>
+<p class="meta">Updated {{.UpdatedAt | formatTime "2006-01-02 15:04"}} &middot; Tags: {{.Tags | join ", "}}</p>
+
+{{if .IsAdmin}}
+<div class="banner">Admin mode is active for this preview case.</div>
+{{end}}
+
+{{if .Cards}}
+<section class="grid">
+  {{range .Cards}}
+    {{template "partials/card" (dict "Title" .Title "Summary" .Summary "Active" .Active)}}
+  {{end}}
+</section>
+{{else}}
+<p class="meta">No cards to display.</p>
+{{end}}

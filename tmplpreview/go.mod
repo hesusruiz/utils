@@ -5,7 +5,7 @@ go 1.25.5
 require (
 	github.com/gofiber/template/html/v2 v2.1.3
 	github.com/hesusruiz/utils/errl v0.0.0-20260203155429-e59ff4b6d2e4
-	github.com/hesusruiz/utils/htmlrender v0.0.0
+	github.com/hesusruiz/utils/htmlrender v0.0.0-20261219160722-2ae3e0c924a8
 )
 
 require (
@@ -24,5 +24,3 @@ require (
 	github.com/valyala/tcplisten v1.0.0 // indirect
 	golang.org/x/sys v0.28.0 // indirect
 )
-
-replace github.com/hesusruiz/utils/htmlrender => ../htmlrender

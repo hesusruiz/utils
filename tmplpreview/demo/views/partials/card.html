@@ -1,0 +1,5 @@
+<article class="card">
+  <h3>{{.Title}}</h3>
+  <span class="badge {{ternary .Active "active" "inactive"}}">{{ternary .Active "Active" "Inactive"}}</span>
+  <p>{{.Summary | truncate 80}}</p>
+</article>
